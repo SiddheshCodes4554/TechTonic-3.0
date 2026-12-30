@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick-Notes &amp; Theme Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1 class="brand">Quick-Notes</h1>
+        <p class="subtitle">Saved locally in your browser. Survives every refresh.</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="noteCount" class="count-badge">0 notes</span>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark or light theme">
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="composer" aria-label="Add a new note">
+      <form id="noteForm" novalidate>
+        <label for="noteInput" class="sr-only">Write a quick note</label>
+        <textarea
+          id="noteInput"
+          rows="3"
+          maxlength="300"
+          placeholder="Jot down a thought, task, or reminder..."
+        ></textarea>
+
+        <div class="composer-bar">
+          <fieldset class="color-picker" aria-label="Choose a note color tag">
+            <legend class="sr-only">Color tag</legend>
+            <button type="button" class="swatch is-active" data-color="amber" aria-label="Amber" title="Amber"></button>
+            <button type="button" class="swatch" data-color="mint" aria-label="Mint" title="Mint"></button>
+            <button type="button" class="swatch" data-color="sky" aria-label="Sky" title="Sky"></button>
+            <button type="button" class="swatch" data-color="lavender" aria-label="Lavender" title="Lavender"></button>
+            <button type="button" class="swatch" data-color="rose" aria-label="Rose" title="Rose"></button>
+          </fieldset>
+
+          <button type="submit" class="add-btn">Add Note</button>
+        </div>
+
+        <p id="feedback" class="feedback" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <main>
+      <ul id="notesGrid" class="notes-grid" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <p class="empty-title">Your board is empty</p>
+        <p class="empty-sub">Pick a color tag above and add your first note.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
