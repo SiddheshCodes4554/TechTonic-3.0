@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Studio — Text-to-Speech Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="studio">
+    <header class="header">
+      <div>
+        <h1>Voice Studio</h1>
+        <p>Powered by the browser&apos;s built-in Web Speech API.</p>
+      </div>
+      <div id="statusBadge" class="status-badge" aria-live="polite">
+        <span class="dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <p id="unsupportedNotice" class="notice is-hidden" role="alert">
+      Sorry, your browser does not support the Web Speech API (<code>speechSynthesis</code>).
+      Try Chrome, Edge, or Safari.
+    </p>
+
+    <section class="panel">
+      <div class="label-row">
+        <label for="textInput">Text to speak</label>
+        <span id="charCount" class="muted">0 chars</span>
+      </div>
+      <textarea
+        id="textInput"
+        rows="4"
+        maxlength="1000"
+        placeholder="Type something here and hit Speak..."
+      >Hello! Welcome to Voice Studio. Pick a voice, tweak the speed or pitch, and bring your text to life.</textarea>
+
+      <div class="samples" aria-label="Sample phrases">
+        <span>Samples:</span>
+        <button type="button" class="chip" data-text="Open source makes the web better for everyone.">Open Source</button>
+        <button type="button" class="chip" data-text="She sells seashells by the seashore, quickly and clearly!">Tongue Twister</button>
+        <button type="button" class="chip" data-text="Attention builders: deployment is complete and all systems are green.">Sci-Fi</button>
+      </div>
+
+      <div class="control-group">
+        <label for="voiceSelect">System Voice</label>
+        <select id="voiceSelect">
+          <option value="">Loading voices...</option>
+        </select>
+      </div>
+
+      <div class="sliders">
+        <div class="control-group">
+          <div class="label-row">
+            <label for="rateRange">Rate</label>
+            <output id="rateValue" for="rateRange">1.0×</output>
+          </div>
+          <input id="rateRange" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="pitchRange">Pitch</label>
+            <output id="pitchValue" for="pitchRange">1.0</output>
+          </div>
+          <input id="pitchRange" type="range" min="0.5" max="2" step="0.1" value="1" />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <label for="volumeRange">Volume</label>
+            <output id="volumeValue" for="volumeRange">100%</output>
+          </div>
+          <input id="volumeRange" type="range" min="0" max="1" step="0.05" value="1" />
+        </div>
+      </div>
+
+      <p id="feedback" class="feedback" role="alert" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="speakBtn" type="button" class="btn btn-primary">Speak</button>
+        <button id="pauseBtn" type="button" class="btn btn-secondary" disabled>Pause</button>
+        <button id="stopBtn" type="button" class="btn btn-ghost" disabled>Stop</button>
+      </div>
+
+      <div id="wave" class="wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
