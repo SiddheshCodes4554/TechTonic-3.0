@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live GitHub Profile Card Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>GitHub Profile Card</h1>
+      <p>Search any GitHub username to fetch their live public profile.</p>
+    </header>
+
+    <form id="searchForm" class="search-form" novalidate>
+      <label for="usernameInput" class="sr-only">GitHub username</label>
+      <input
+        id="usernameInput"
+        type="text"
+        placeholder="Enter a GitHub username (e.g. SiddheshCodes4554)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="searchBtn" type="submit">Search</button>
+    </form>
+
+    <div class="suggestions" aria-label="Example usernames">
+      <span>Try:</span>
+      <button type="button" class="chip" data-user="SiddheshCodes4554">SiddheshCodes4554</button>
+      <button type="button" class="chip" data-user="torvalds">torvalds</button>
+      <button type="button" class="chip" data-user="octocat">octocat</button>
+    </div>
+
+    <div id="loading" class="status loading is-hidden" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Fetching profile from GitHub...</span>
+    </div>
+
+    <div id="errorBox" class="status error is-hidden" role="alert" aria-live="assertive">
+      <p id="errorTitle" class="error-title"></p>
+      <p id="errorMessage" class="error-message"></p>
+    </div>
+
+    <article id="profileCard" class="card is-hidden" aria-live="polite">
+      <div class="card-top">
+        <img id="avatar" class="avatar" src="" alt="" width="96" height="96" />
+        <div class="identity">
+          <h2 id="displayName" class="name"></h2>
+          <p id="handle" class="handle"></p>
+          <p id="joined" class="joined"></p>
+        </div>
+      </div>
+
+      <p id="bio" class="bio"></p>
+
+      <dl class="stats">
+        <div class="stat">
+          <dt>Public Repos</dt>
+          <dd id="repoCount">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Followers</dt>
+          <dd id="followersCount">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Following</dt>
+          <dd id="followingCount">0</dd>
+        </div>
+      </dl>
+
+      <div id="metaRow" class="meta-row">
+        <span id="locationItem" class="meta-item is-hidden"></span>
+        <span id="companyItem" class="meta-item is-hidden"></span>
+      </div>
+
+      <a
+        id="profileLink"
+        class="profile-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Profile on GitHub &rarr;
+      </a>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
