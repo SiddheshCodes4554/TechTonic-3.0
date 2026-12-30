@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WD-03 — Real-Time Keyboard Event Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Keyboard Event Visualizer</h1>
+      <p>Press any key on your keyboard to inspect <code>event.key</code>, <code>event.code</code>, and modifiers in real time.</p>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div id="keycap" class="keycap">
+        <span id="keyLabel" class="key-label">Press a Key</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-title">event.key</span>
+          <code id="eventKey" class="meta-value">—</code>
+        </div>
+        <div class="meta-card">
+          <span class="meta-title">event.code</span>
+          <code id="eventCode" class="meta-value">—</code>
+        </div>
+        <div class="meta-card">
+          <span class="meta-title">event.location</span>
+          <code id="eventLocation" class="meta-value">—</code>
+        </div>
+        <div class="meta-card">
+          <span class="meta-title">repeat</span>
+          <code id="eventRepeat" class="meta-value">false</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="modifiers-section" aria-label="Active modifier keys">
+      <h2>Modifiers</h2>
+      <div class="modifiers">
+        <div id="modShift" class="mod-pill">Shift</div>
+        <div id="modControl" class="mod-pill">Control</div>
+        <div id="modAlt" class="mod-pill">Alt</div>
+        <div id="modMeta" class="mod-pill">Meta</div>
+      </div>
+    </section>
+
+    <section class="history-section" aria-label="Last 5 keys pressed">
+      <div class="history-head">
+        <h2>Recent History (Last 5)</h2>
+        <button id="clearBtn" type="button" class="clear-btn">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="history-empty">No keys pressed yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
